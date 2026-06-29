@@ -1,0 +1,317 @@
+/* ==========================================================================
+   CSS para o Quiz de Bandeiras - Copa do Mundo 2026
+   Criado para a disciplina de Programação para Internet 1
+   ========================================================================== */
+
+/* Variáveis de estilo (CSS Custom Properties) com paleta esportiva e vibrante */
+:root {
+  --primary-color: #0c66e4;
+  --primary-hover: #0055cc;
+  --bg-gradient: linear-gradient(135deg, #0284c7 0%, #16a34a 100%); /* Azul e verde vibrantes */
+  --card-bg: rgba(255, 255, 255, 0.96);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --success-color: #16a34a;
+  --danger-color: #dc2626;
+  --border-radius: 16px;
+  --transition-speed: 0.2s;
+  --font-family: 'Outfit', sans-serif;
+}
+
+/* Configuração Geral */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Container Principal (Estilo Glassmorphism Light) */
+.container {
+  width: 100%;
+  max-width: 600px;
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+/* Cabeçalho */
+header {
+  text-align: center;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 15px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: linear-gradient(45deg, #0c66e4, #16a34a);
+  
+  /* Clips the background to the text */
+  -webkit-background-clip: text; /* For Safari and older Chrome */
+  background-clip: text;         /* Standard syntax */
+  
+  /* Makes the original text color transparent so the gradient shows through */
+  -webkit-text-fill-color: transparent; 
+  color: transparent;            /* Fallback for standard property */
+}
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+/* Painel de Informações (Progresso e Placar) */
+.info-panel {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.info-box {
+  background-color: #f1f5f9;
+  padding: 12px 20px;
+  border-radius: 12px;
+  flex: 1;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.info-box .label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.info-box .value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.text-success {
+  color: var(--success-color) !important;
+}
+
+/* Container da Bandeira */
+.flag-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
+  background-color: #f8fafc;
+  border-radius: var(--border-radius);
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  height: 220px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.flag-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e2e8f0;
+}
+
+/* Grid de Opções */
+.options-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* Botões Genéricos */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 15px 20px;
+  font-family: var(--font-family);
+  font-size: 1.05rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+  text-align: center;
+}
+
+/* Botões de Opção (Países) */
+.btn-option {
+  background-color: #ffffff;
+  color: var(--text-main);
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.btn-option:hover:not(:disabled) {
+  background-color: #f8fafc;
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(12, 102, 228, 0.1);
+}
+
+.btn-option:disabled {
+  cursor: not-allowed;
+}
+
+/* Classes aplicadas via JS após escolha do usuário */
+.btn-option.correct {
+  background-color: var(--success-color) !important;
+  border-color: var(--success-color) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+}
+
+.btn-option.wrong {
+  background-color: var(--danger-color) !important;
+  border-color: var(--danger-color) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+/* Painel de Feedback */
+.feedback-panel {
+  text-align: center;
+  background-color: #f1f5f9;
+  border-radius: var(--border-radius);
+  padding: 20px;
+  margin-top: 15px;
+  border: 2px dashed #cbd5e1;
+  animation: fadeIn 0.3s ease;
+}
+
+.feedback-message {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(12, 102, 228, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(12, 102, 228, 0.3);
+}
+
+/* Telas de Fim de Jogo */
+.result-card {
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.result-card h2 {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.result-desc {
+  color: var(--text-muted);
+  margin-bottom: 25px;
+  font-size: 1.05rem;
+}
+
+.final-score-box {
+  background-color: #f1f5f9;
+  padding: 25px;
+  border-radius: var(--border-radius);
+  margin-bottom: 30px;
+  border: 1px solid #e2e8f0;
+}
+
+.final-score-label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.final-score-val {
+  display: block;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+}
+
+.performance-msg {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.btn-restart {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-restart:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+/* Classes Utilitárias */
+.hidden {
+  display: none !important;
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Media Query para telas menores */
+@media (max-width: 480px) {
+  .options-container {
+    grid-template-columns: 1fr;
+  }
+  .container {
+    padding: 20px;
+  }
+  .flag-container {
+    height: 180px;
+  }
+}

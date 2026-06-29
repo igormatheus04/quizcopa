@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Bandeiras - Copa do Mundo 2026</title>
+    <!---->
+    <link rel="stylesheet" href="style.css">
+    <!---->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Copa do Mundo 2026</h1>
+            <p class="subtitle">Quiz de Bandeiras dos Países Participantes</p>
+        </header>
+
+        <!---->
+
+
+<main id="game-screen" class="screen">
+      <!-- Painel de Informações / Placar -->
+      <section class="info-panel">
+        <div class="info-box">
+          <span class="label">Progresso</span>
+          <span id="progress-text" class="value">0 / 48</span>
+        </div>
+        <div class="info-box">
+          <span class="label">Acertos</span>
+          <span id="score-text" class="value text-success">0</span>
+        </div>
+      </section>
+
+      <!-- Área da Bandeira -->
+      <section class="flag-container">
+        <img id="flag-image" src="" alt="Bandeira do País" class="flag-img">
+      </section>
+
+      <!-- Opções de Resposta -->
+      <section class="options-container" id="options-grid">
+        <!-- Os botões serão inseridos dinamicamente pelo JavaScript -->
+      </section>
+
+      <!-- Feedback e Botão Avançar -->
+      <section id="feedback-panel" class="feedback-panel hidden">
+        <p id="feedback-message" class="feedback-message"></p>
+        <button id="next-btn" class="btn btn-primary">Próxima Bandeira</button>
+      </section>
+    </main>
+
+    <!-- Tela Final (Fim de Jogo) -->
+    <section id="end-screen" class="screen hidden">
+      <div class="result-card">
+        <h2>Fim de Jogo!</h2>
+        <p class="result-desc">Você respondeu todas as 48 bandeiras.</p>
+        
+        <div class="final-score-box">
+          <span class="final-score-label">Pontuação Final</span>
+          <span id="final-score" class="final-score-val">0 / 48</span>
+          <span id="performance-msg" class="performance-msg">Bom trabalho!</span>
+        </div>
+
+        <button id="restart-btn" class="btn btn-restart">Jogar Novamente</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Script JS externo -->
+  <script src="script.js"></script>
+</body>
+</html>
